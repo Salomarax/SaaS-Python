@@ -10,14 +10,11 @@ class User(AbstractUser):
     Default custom user model for Req Saas.
     """
 
-    # Nombre completo
     name = CharField(_("Name of User"), blank=True, max_length=255)
 
-    # Eliminamos first_name y last_name
-    first_name = None  # type: ignore[assignment]
-    last_name = None  # type: ignore[assignment]
+    first_name = None
+    last_name = None
 
-    # 🔗 Relación con Empresa (nullable)
     empresa = models.ForeignKey(
         "requisitos.Empresa",
         on_delete=models.CASCADE,
@@ -26,7 +23,6 @@ class User(AbstractUser):
         related_name="usuarios"
     )
 
-    # 🎭 Roles
     ROL_CHOICES = [
         ("editor", "Editor"),
         ("viewer", "Viewer"),
