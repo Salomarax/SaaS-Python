@@ -24,6 +24,17 @@ down:
     @echo "Stopping containers..."
     @docker compose down
 
+# frontup: Start up frontend.
+frontup:
+    @echo "Starting frontend..."
+    @docker compose up -d frontend
+
+# frontdown: Stop frontend.
+frontdown:
+    @echo "Stopping frontend..."
+    @docker compose stop frontend
+    @docker compose rm -f frontend
+
 # prune: Remove containers and their volumes.
 prune *args:
     @echo "Killing containers and removing volumes..."
@@ -39,16 +50,4 @@ manage +args:
 
 # run: Run a command inside a specific service container
 run +args:
-    @docker compose -f docker-compose.local.yml run --rm {{args}}
-
-# frontend: Manage dockerized frontend (just frontend up | just frontend down)
-frontend action:
-    @if [ "{{action}}" = "up" ]; then \
-        echo "Levantando el frontend dockerizado..."; \
-        docker compose -f docker-compose.local.yml up -d frontend; \
-    elif [ "{{action}}" = "down" ]; then \
-        echo "Bajando el frontend dockerizado..."; \
-        docker compose -f docker-compose.local.yml stop frontend && docker compose -f docker-compose.local.yml rm -f frontend; \
-    else \
-        echo "Acción no válida. Usa 'up' o 'down'."; \
-    fi
+    @docker compose run --rm {{args}}
