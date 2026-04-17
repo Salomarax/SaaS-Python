@@ -1,5 +1,5 @@
 [project]
-name = "req_saas"
+name = "req-saas"
 version = "0.1.0"
 description = "Saas for regulatory requirements management"
 readme = "README.md"

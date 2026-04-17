@@ -49,14 +49,20 @@ class Requisito(models.Model):
     )
 
     titulo = models.TextField()
-    descripcion = models.TextField(blank=True, null=True)
+    descripcion = models.TextField(blank=True)
 
     id_emisor = models.ForeignKey(
-        Emisor, on_delete=models.SET_NULL, null=True, blank=True
+        Emisor,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
     )
     id_tipo = models.ForeignKey(Tipo, on_delete=models.SET_NULL, null=True, blank=True)
     id_rubro = models.ForeignKey(
-        Rubro, on_delete=models.SET_NULL, null=True, blank=True
+        Rubro,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
     )
 
     def __str__(self):
@@ -82,9 +88,9 @@ class Item(models.Model):
         return f"{self.numero_item} - {self.id_requisito.titulo}"
 
 
-# RequisitoAplicable (Empresa + requisito)
+# Modelo que relaciona empresa con requisito aplicable.
 class RequisitoAplicable(models.Model):
-    id_reqAplicable = models.AutoField(primary_key=True)
+    id_req_aplicable = models.AutoField(primary_key=True)
 
     id_empresa = models.ForeignKey(Empresa, on_delete=models.CASCADE)
     id_requisito = models.ForeignKey(Requisito, on_delete=models.CASCADE)
@@ -102,7 +108,7 @@ class RequisitoAplicable(models.Model):
 class Evaluacion(models.Model):
     id_evaluacion = models.AutoField(primary_key=True)
 
-    id_reqAplicable = models.ForeignKey(
+    id_req_aplicable = models.ForeignKey(
         RequisitoAplicable,
         on_delete=models.CASCADE,
         related_name="evaluaciones",
@@ -115,7 +121,7 @@ class Evaluacion(models.Model):
     evidencia_url = models.URLField(blank=True)
 
     class Meta:
-        unique_together = ("id_reqAplicable", "id_item")
+        unique_together = ("id_req_aplicable", "id_item")
 
     def __str__(self):
-        return f"Eval {self.id_item} - {self.id_reqAplicable}"
+        return f"Eval {self.id_item} - {self.id_req_aplicable}"
