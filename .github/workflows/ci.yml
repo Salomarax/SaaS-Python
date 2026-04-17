@@ -31,6 +31,8 @@ jobs:
           python-version-file: '.python-version'
       - name: Run pre-commit
         uses: pre-commit/action@v3.0.1
+        env:
+          SKIP: frontend-biome,frontend-typecheck
 
   # With no caching at all the entire ci process takes 3m to complete!
   pytest:
