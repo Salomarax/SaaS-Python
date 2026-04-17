@@ -33,7 +33,5 @@ class User(AbstractUser):
         default="viewer",
     )
 
-
-
     def __str__(self):
         return self.username
