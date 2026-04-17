@@ -36,3 +36,19 @@ logs *args:
 # manage: Executes `manage.py` command.
 manage +args:
     @docker compose run --rm django python ./manage.py {{args}}
+
+# run: Run a command inside a specific service container
+run +args:
+    @docker compose -f docker-compose.local.yml run --rm {{args}}
+
+# frontend: Manage dockerized frontend (just frontend up | just frontend down)
+frontend action:
+    @if [ "{{action}}" = "up" ]; then \
+        echo "Levantando el frontend dockerizado..."; \
+        docker compose -f docker-compose.local.yml up -d frontend; \
+    elif [ "{{action}}" = "down" ]; then \
+        echo "Bajando el frontend dockerizado..."; \
+        docker compose -f docker-compose.local.yml stop frontend && docker compose -f docker-compose.local.yml rm -f frontend; \
+    else \
+        echo "Acción no válida. Usa 'up' o 'down'."; \
+    fi
