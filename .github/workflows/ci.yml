@@ -100,5 +100,8 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
+      - name: Run Tests
+        run: pnpm run test
+
       - name: Build Next.js
         run: pnpm run build
