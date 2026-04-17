@@ -48,8 +48,24 @@ repos:
       - id: djlint-reformat-django
       - id: djlint-django
 
+  - repo: local
+    hooks:
+      - id: frontend-biome
+        name: Frontend Format and Lint (Biome)
+        entry: bash -c 'cd frontend && pnpm run check'
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+      - id: frontend-typecheck
+        name: Frontend Typecheck (TSC)
+        entry: bash -c 'cd frontend && pnpm run typecheck'
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+
+
 # sets up .pre-commit-ci.yaml to ensure pre-commit dependencies stay up to date
 ci:
   autoupdate_schedule: weekly
-  skip: []
+  skip: [frontend-biome, frontend-typecheck]
   submodules: false
