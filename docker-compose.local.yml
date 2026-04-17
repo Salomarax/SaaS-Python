@@ -1,7 +1,7 @@
 volumes:
   req_saas_local_postgres_data: {}
   req_saas_local_postgres_data_backups: {}
-  
+
 
 services:
   django:

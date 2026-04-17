@@ -20,7 +20,7 @@ class User(AbstractUser):
         on_delete=models.CASCADE,
         null=True,
         blank=True,
-        related_name="usuarios"
+        related_name="usuarios",
     )
 
     ROL_CHOICES = [
@@ -31,7 +31,7 @@ class User(AbstractUser):
     rol = models.CharField(
         max_length=10,
         choices=ROL_CHOICES,
-        default="viewer"
+        default="viewer",
     )
 
     def get_absolute_url(self) -> str:

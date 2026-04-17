@@ -1,7 +1,6 @@
 from django.db import models
 
 
-
 # Empresa
 class Empresa(models.Model):
     id_empresa = models.AutoField(primary_key=True)
@@ -46,15 +45,19 @@ class Requisito(models.Model):
         max_length=50,
         unique=True,
         null=True,
-        blank=True
+        blank=True,
     )
 
     titulo = models.TextField()
     descripcion = models.TextField(blank=True, null=True)
 
-    id_emisor = models.ForeignKey(Emisor, on_delete=models.SET_NULL, null=True, blank=True)
+    id_emisor = models.ForeignKey(
+        Emisor, on_delete=models.SET_NULL, null=True, blank=True
+    )
     id_tipo = models.ForeignKey(Tipo, on_delete=models.SET_NULL, null=True, blank=True)
-    id_rubro = models.ForeignKey(Rubro, on_delete=models.SET_NULL, null=True, blank=True)
+    id_rubro = models.ForeignKey(
+        Rubro, on_delete=models.SET_NULL, null=True, blank=True
+    )
 
     def __str__(self):
         return self.titulo
@@ -66,7 +69,7 @@ class Item(models.Model):
     id_requisito = models.ForeignKey(
         Requisito,
         on_delete=models.CASCADE,
-        related_name="items"
+        related_name="items",
     )
 
     numero_item = models.CharField(max_length=50)
@@ -102,7 +105,7 @@ class Evaluacion(models.Model):
     id_reqAplicable = models.ForeignKey(
         RequisitoAplicable,
         on_delete=models.CASCADE,
-        related_name="evaluaciones"
+        related_name="evaluaciones",
     )
 
     id_item = models.ForeignKey(Item, on_delete=models.CASCADE)
