@@ -287,8 +287,6 @@ out/
 .next/telemetry
 
 # pnpm workspaces
-pnpm-lock.yaml
-
 ### Project template
 req_saas/media/
 
