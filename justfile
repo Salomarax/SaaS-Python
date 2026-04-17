@@ -24,6 +24,17 @@ down:
     @echo "Stopping containers..."
     @docker compose down
 
+# frontup: Start up frontend.
+frontup:
+    @echo "Starting frontend..."
+    @docker compose up -d frontend
+
+# frontdown: Stop frontend.
+frontdown:
+    @echo "Stopping frontend..."
+    @docker compose stop frontend
+    @docker compose rm -f frontend
+
 # prune: Remove containers and their volumes.
 prune *args:
     @echo "Killing containers and removing volumes..."
@@ -36,3 +47,7 @@ logs *args:
 # manage: Executes `manage.py` command.
 manage +args:
     @docker compose run --rm django python ./manage.py {{args}}
+
+# run: Run a command inside a specific service container
+run +args:
+    @docker compose run --rm {{args}}
