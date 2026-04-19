@@ -19,10 +19,9 @@
 17. Capacidad de adjuntar evidencia (URL o archivo) por cada ítem evaluado.
 18. Recálculo en tiempo real del porcentaje de cumplimiento al guardar cambios.
 19. Eliminación en cascada y segura de normativas obsoletas (borrado de ítems y evaluaciones asociadas).
-20. Consulta e integración de feriados vigentes en Chile.
-21. Sistema de notificaciones no intrusivas tipo "Toast" para retroalimentación de la interfaz.
-22. Seguridad mediante cifrado de contraseñas (BCrypt / Hashing con Salting).
-23. Protección contra ataques CSRF (Cross-Site Request Forgery) en formularios.
-24. Mitigación contra ataques de fuerza bruta en el inicio de sesión.
-25. Operaciones críticas bajo integridad transaccional (Base de datos).
-26. Manejo de errores y tolerancia a fallos ante caídas del servicio de la BCN.
+20. Sistema de notificaciones no intrusivas tipo "Toast" para retroalimentación de la interfaz.
+21. Seguridad mediante cifrado de contraseñas (BCrypt / Hashing con Salting).
+22. Protección contra ataques CSRF (Cross-Site Request Forgery) en formularios.
+23. Mitigación contra ataques de fuerza bruta en el inicio de sesión.
+24. Operaciones críticas bajo integridad transaccional (Base de datos).
+25. Manejo de errores y tolerancia a fallos ante caídas del servicio de la BCN.
