@@ -2,4 +2,5 @@ from django.apps import AppConfig
 
 
 class RequisitosConfig(AppConfig):
-    name = 'requisitos'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "req_saas.requisitos"

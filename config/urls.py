@@ -9,8 +9,15 @@ from drf_spectacular.views import SpectacularAPIView
 from drf_spectacular.views import SpectacularSwaggerView
 from rest_framework.authtoken.views import obtain_auth_token
 
+from req_saas.requisitos.views import import_bcn
+from req_saas.requisitos.views import search_bcn
+from req_saas.requisitos.views import test_bcn
+
 urlpatterns = [
     path("", TemplateView.as_view(template_name="pages/home.html"), name="home"),
+    path("test-bcn/<int:id_norma>/", test_bcn),
+    path("search-bcn/", search_bcn),
+    path("import-bcn/", import_bcn),
     path(
         "about/",
         TemplateView.as_view(template_name="pages/about.html"),
