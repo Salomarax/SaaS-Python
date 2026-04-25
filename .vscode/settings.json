@@ -1,0 +1,7 @@
+{
+	"editor.defaultFormatter": "biomejs.biome",
+	"biome.lsp.bin": "/home/dan/personal/iso/req_saas/frontend/node_modules/.bin/biome",
+	"editor.codeActionsOnSave": {
+		"source.organizeImports.biome": "explicit"
+	}
+}
