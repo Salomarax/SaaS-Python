@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 export default function Page() {
@@ -14,7 +15,9 @@ export default function Page() {
           <p className="leading-7 [&:not(:first-child)]:mt-6">
             We&apos;ve already added the button component for you.
           </p>
-          <Button className="mt-2">Button</Button>
+          <Link href={"/login"}>
+            <Button className="mt-2">Login</Button>
+          </Link>
         </div>
         <p className="font-mono text-muted-foreground text-sm">
           (Press <kbd>d</kbd> to toggle dark mode)
