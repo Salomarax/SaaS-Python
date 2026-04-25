@@ -19,7 +19,44 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # ---------------------------------------------------------------------------
+  # Detect which areas of the codebase changed so downstream jobs can skip
+  # when their code wasn't touched.  Uses dorny/paths-filter (~5-10 s).
+  # ---------------------------------------------------------------------------
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      backend: ${{ steps.filter.outputs.backend }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            frontend:
+              - 'frontend/**'
+              - '.github/**'
+            backend:
+              - 'req_saas/**'
+              - 'config/**'
+              - 'compose/**'
+              - 'manage.py'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - 'docker-compose.local.yml'
+              - 'docker-compose.production.yml'
+              - '.envs/**'
+              - 'locale/**'
+              - '.github/**'
+              - '.pre-commit-config.yaml'
+              - '.python-version'
+
   linter:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true' || needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code Repository
@@ -36,6 +73,8 @@ jobs:
 
   # With no caching at all the entire ci process takes 3m to complete!
   pytest:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
 
     steps:
@@ -71,6 +110,8 @@ jobs:
         run: docker compose -f docker-compose.local.yml down
 
   frontend:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
