@@ -32,7 +32,7 @@ const navItems = [
 
 const footerItems = [
   { href: "/perfil", label: "Mi Perfil", icon: UserIcon },
-  { href: "/logout", label: "Cerrar Sesión", icon: SignOutIcon },
+  { href: "/login", label: "Cerrar Sesión", icon: SignOutIcon }, // TODO: Add logout functionality
 ]
 
 export function AppSidebar() {
