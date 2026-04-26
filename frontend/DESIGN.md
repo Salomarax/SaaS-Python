@@ -17,7 +17,7 @@ The visual language communicates authority and clarity — dense data, zero ambi
 1. **Structured precision** — Sharp edges, clean borders, high information density.
 2. **Trust through restraint** — Olive-neutral canvas with strategic indigo accents.
 3. **Compliance-first hierarchy** — Status and progress are always the most visible elements.
-4. **Responsive by default** — Mobile-ready for field audits; desktop-optimized for evaluation workflows.
+4. **Responsiveness zero** — Mobile view will be implemented in the future.
 
 ---
 
@@ -61,24 +61,61 @@ Use these for compliance metrics, normative progress, and multi-series charts.
 
 Already configured in `app/layout.tsx`. Do NOT add or change fonts.
 
-| Role       | Font        | CSS Variable    | Usage                                              |
-| ---------- | ----------- | --------------- | -------------------------------------------------- |
-| Sans-serif | **Inter**   | `--font-sans`   | All headings, body text, UI labels, form inputs     |
-| Monospace  | Geist Mono  | `--font-mono`   | RUT display, normative IDs, legal article numbers   |
+| Role       | Font        | CSS Variable      | Tailwind Class  | Usage                                              |
+| ---------- | ----------- | ------------------ | --------------- | -------------------------------------------------- |
+| Sans-serif | **Inter**   | `--font-sans`      | `font-sans`     | All headings, body text, UI labels, form inputs     |
+| Heading    | **Inter**   | `--font-heading`   | `font-heading`  | Brand logo, page titles (alias of sans)             |
+| Monospace  | Geist Mono  | `--font-mono`      | `font-mono`     | RUT display, normative IDs, legal article numbers   |
 
-### Type Scale
+### Type Scale (shadcn Typography)
 
-Use Tailwind's default size classes. Apply `font-sans` implicitly (set on `<html>`).
+Based on [shadcn/ui Typography](https://ui.shadcn.com/docs/components/base/typography).
+Use these exact class combinations for semantic HTML elements.
 
-| Element            | Classes                                            | Notes                               |
-| ------------------ | -------------------------------------------------- | ----------------------------------- |
-| Page title (h1)    | `text-2xl font-semibold tracking-tight`            | One per page maximum                |
-| Section title (h2) | `text-lg font-semibold`                            | Dashboard sections, form groups     |
-| Subsection (h3)    | `text-base font-medium`                            | Card titles, table group headers    |
-| Body               | `text-sm leading-relaxed`                          | Default for all content             |
-| Caption / helper   | `text-xs text-muted-foreground`                    | Field hints, timestamps, metadata   |
-| Legal IDs / RUT    | `text-sm font-mono tracking-wide`                  | Always monospace for scanability    |
-| Badge / chip       | `text-xs font-medium`                              | Status labels, role badges          |
+#### Headings
+
+| Element | HTML    | Classes                                                              | Notes                                   |
+| ------- | ------- | -------------------------------------------------------------------- | --------------------------------------- |
+| h1      | `<h1>`  | `scroll-m-20 text-4xl font-extrabold tracking-tight text-balance`    | One per page maximum                    |
+| h2      | `<h2>`  | `scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0` | Dashboard sections, form groups |
+| h3      | `<h3>`  | `scroll-m-20 text-2xl font-semibold tracking-tight`                  | Card titles, table group headers        |
+| h4      | `<h4>`  | `scroll-m-20 text-xl font-semibold tracking-tight`                   | Subsections, dialog titles              |
+
+#### Body Text
+
+| Role           | HTML          | Classes                                                | Notes                                     |
+| -------------- | ------------- | ------------------------------------------------------ | ----------------------------------------- |
+| Paragraph      | `<p>`         | `leading-7 [&:not(:first-child)]:mt-6`                 | Standard body text                        |
+| Lead           | `<p>`         | `text-xl text-muted-foreground`                        | Introductory / descriptive text           |
+| Large          | `<div>`       | `text-lg font-semibold`                                | Emphasized text, dialog confirmations     |
+| Small          | `<small>`     | `text-sm leading-none font-medium`                     | Labels, secondary info                    |
+| Muted          | `<p>`         | `text-sm text-muted-foreground`                        | Captions, helpers, field hints, metadata  |
+
+#### Structured Content
+
+| Role           | HTML            | Classes                                                | Notes                                     |
+| -------------- | --------------- | ------------------------------------------------------ | ----------------------------------------- |
+| Blockquote     | `<blockquote>`  | `mt-6 border-l-2 pl-6 italic`                         | Legal references, quoted text             |
+| List           | `<ul>`          | `my-6 ml-6 list-disc [&>li]:mt-2`                     | Requirement lists, article details        |
+| Inline code    | `<code>`        | `relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold` | API keys, normative IDs inline |
+
+#### Domain-Specific
+
+| Role           | HTML          | Classes                                                | Notes                                     |
+| -------------- | ------------- | ------------------------------------------------------ | ----------------------------------------- |
+| Legal IDs      | `<span>`      | `text-sm font-mono tracking-wide`                      | RUT, article numbers — always monospace   |
+| Badge / chip   | `<span>`      | `text-xs font-medium`                                  | Status labels, role badges                |
+
+### Brand Logo
+
+Reusable via `<BrandLogo />` component (`components/brand-logo.tsx`).
+Used in the sidebar header and login page.
+
+```
+Structure:
+  ANDEAN              ← font-heading, font-black, text-xl, uppercase, tracking-tighter
+  COMPLIANCE LEDGER   ← font-heading, font-bold, text-primary, uppercase, tracking-tight
+```
 
 ### Hierarchy Rule
 
@@ -355,7 +392,7 @@ Custom input that normalizes Chilean RUT format in real-time:
 
 | Breakpoint | Behavior                                                 |
 | ---------- | -------------------------------------------------------- |
-| `< 640px`  | Sidebar hidden (overlay on toggle), single column, `p-4` |
+| `< 640px`  | Everything hidden and advisory message shown             |
 | `640–1024` | Sidebar collapsed (icons only), two columns max          |
 | `> 1024`   | Sidebar expanded, full layout                            |
 
