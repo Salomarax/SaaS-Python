@@ -15,9 +15,9 @@ from req_saas.requisitos.views import test_bcn
 
 urlpatterns = [
     path("", TemplateView.as_view(template_name="pages/home.html"), name="home"),
-    path("test-bcn/<int:id_norma>/", test_bcn),
-    path("search-bcn/", search_bcn),
-    path("import-bcn/", import_bcn),
+    path("api/bcn/test/<int:id_norma>/", test_bcn),
+    path("api/bcn/search/", search_bcn),
+    path("api/bcn/import/", import_bcn),
     path(
         "about/",
         TemplateView.as_view(template_name="pages/about.html"),
