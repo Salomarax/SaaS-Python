@@ -8,7 +8,7 @@ WORKDIR /app
 RUN apk add --no-cache libc6-compat
 
 # Habilitamos pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@9 --activate
 
 # Copiamos solo los archivos de dependencias primero para aprovechar la caché de Docker
 COPY package.json pnpm-lock.yaml ./
