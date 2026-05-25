@@ -6,9 +6,9 @@ updates:
   # Update GitHub actions in workflows
   - package-ecosystem: 'github-actions'
     directory: '/'
-    # Every weekday
+    # Every week
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
     groups:
       github-actions:
         patterns:
@@ -21,9 +21,14 @@ updates:
       - 'compose/local/django/'
       - 'compose/local/docs/'
       - 'compose/production/django/'
-    # Every weekday
+      - 'compose/local/node/'
+      - 'compose/production/aws/'
+      - 'compose/production/postgres/'
+      - 'compose/production/traefik/'
+      - 'compose/production/nginx/'
+    # Every week
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
     # Ignore minor version updates (3.10 -> 3.11) but update patch versions
     ignore:
       - dependency-name: '*'
@@ -36,25 +41,13 @@ updates:
           - '*'
 
 
-  - package-ecosystem: 'docker'
-    # Look for a `Dockerfile` in the listed directories
-    directories:
-      - 'compose/local/node/'
-      - 'compose/production/aws/'
-      - 'compose/production/postgres/'
-      - 'compose/production/traefik/'
-      - 'compose/production/nginx/'
-    # Every weekday
-    schedule:
-      interval: 'daily'
-
   # Enable version updates for Docker Compose files
   - package-ecosystem: 'docker-compose'
     directories:
       - '/'
-    # Every weekday
+    # Every week
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
 
   # Enable version updates for Python/uv
   - package-ecosystem: 'uv'

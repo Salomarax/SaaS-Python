@@ -42,14 +42,38 @@ repos:
     hooks:
       - id: pyproject-fmt
 
-  - repo: https://github.com/Riverside-Healthcare/djLint
-    rev: v1.36.4
+  - repo: local
     hooks:
-      - id: djlint-reformat-django
-      - id: djlint-django
+      - id: frontend-biome
+        name: Frontend Format and Lint (Biome)
+        entry: bash -c 'cd frontend && pnpm run check'
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+      - id: frontend-typecheck
+        name: Frontend Typecheck (TSC)
+        entry: bash -c 'cd frontend && pnpm run typecheck'
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+      - id: frontend-tests
+        name: Frontend Tests (Vitest)
+        entry: bash -c 'cd frontend && pnpm run test'
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+        stages: [pre-push]
+      - id: backend-tests
+        name: Backend Tests (pytest via Docker)
+        entry: bash -c 'docker compose -f docker-compose.local.yml run --rm django pytest --no-header -q'
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+        always_run: true
+
 
 # sets up .pre-commit-ci.yaml to ensure pre-commit dependencies stay up to date
 ci:
   autoupdate_schedule: weekly
-  skip: []
+  skip: [frontend-biome, frontend-typecheck, backend-tests, frontend-tests]
   submodules: false

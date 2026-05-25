@@ -24,6 +24,17 @@ down:
     @echo "Stopping containers..."
     @docker compose down
 
+# frontup: Start up frontend.
+frontup:
+    @echo "Starting frontend..."
+    @docker compose up -d frontend
+
+# frontdown: Stop frontend.
+frontdown:
+    @echo "Stopping frontend..."
+    @docker compose stop frontend
+    @docker compose rm -f frontend
+
 # prune: Remove containers and their volumes.
 prune *args:
     @echo "Killing containers and removing volumes..."
@@ -33,6 +44,21 @@ prune *args:
 logs *args:
     @docker compose logs -f {{args}}
 
+# coverage: Run tests, generate HTML coverage report, and copy to host
+coverage:
+    @docker rm -f django_coverage > /dev/null 2>&1 || true
+    @mkdir -p htmlcov
+    @docker compose run --name django_coverage django sh -c "\
+        coverage run -m pytest && \
+        coverage html && \
+        chown -R $(id -u):$(id -g) /app/htmlcov"
+    @docker cp django_coverage:/app/htmlcov/. ./htmlcov/
+    @docker rm -f django_coverage
+
 # manage: Executes `manage.py` command.
 manage +args:
     @docker compose run --rm django python ./manage.py {{args}}
+
+# run: Run a command inside a specific service container
+run +args:
+    @docker compose run --rm {{args}}

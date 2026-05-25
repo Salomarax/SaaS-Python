@@ -44,7 +44,7 @@ class Requisito(models.Model):
     )
 
     titulo = models.TextField()
-    descripcion = models.TextField(blank=True, null=True)
+    descripcion = models.TextField(blank=True)
 
     numero = models.CharField(max_length=50, db_index=True)
 
@@ -91,7 +91,7 @@ class Item(models.Model):
 
 
 class RequisitoAplicable(models.Model):
-    id_reqAplicable = models.AutoField(primary_key=True)
+    id_req_aplicable = models.AutoField(primary_key=True)
 
     id_empresa = models.ForeignKey(Empresa, on_delete=models.CASCADE)
     id_requisito = models.ForeignKey(Requisito, on_delete=models.CASCADE)
@@ -117,7 +117,7 @@ class Evaluacion(models.Model):
 
     id_evaluacion = models.AutoField(primary_key=True)
 
-    id_reqAplicable = models.ForeignKey(
+    id_req_aplicable = models.ForeignKey(
         RequisitoAplicable,
         on_delete=models.CASCADE,
         related_name="evaluaciones",
@@ -128,7 +128,6 @@ class Evaluacion(models.Model):
     estado_cumplimiento = models.CharField(
         max_length=20,
         choices=ESTADO_CHOICES,
-        null=True,
         blank=True,
     )
 
@@ -139,7 +138,7 @@ class Evaluacion(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        unique_together = ("id_reqAplicable", "id_item")
+        unique_together = ("id_req_aplicable", "id_item")
 
     def __str__(self):
-        return f"Eval {self.id_item} - {self.id_reqAplicable}"
+        return f"Eval {self.id_item} - {self.id_req_aplicable}"

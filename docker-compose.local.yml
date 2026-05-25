@@ -1,7 +1,7 @@
 volumes:
   req_saas_local_postgres_data: {}
   req_saas_local_postgres_data_backups: {}
-  
+
 
 services:
   django:
@@ -33,3 +33,17 @@ services:
       - req_saas_local_postgres_data_backups:/backups
     env_file:
       - ./.envs/.local/.postgres
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../compose/local/frontend/Dockerfile
+    image: req_saas_local_frontend
+    container_name: req_saas_local_frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app:z
+      - /app/node_modules
+      - /app/.next
+    command: pnpm dev --webpack

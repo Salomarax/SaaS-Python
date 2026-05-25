@@ -1,7 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.db.models import CharField
-from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 
@@ -20,7 +19,7 @@ class User(AbstractUser):
         on_delete=models.CASCADE,
         null=True,
         blank=True,
-        related_name="usuarios"
+        related_name="usuarios",
     )
 
     ROL_CHOICES = [
@@ -31,11 +30,8 @@ class User(AbstractUser):
     rol = models.CharField(
         max_length=10,
         choices=ROL_CHOICES,
-        default="viewer"
+        default="viewer",
     )
-
-    def get_absolute_url(self) -> str:
-        return reverse("users:detail", kwargs={"username": self.username})
 
     def __str__(self):
         return self.username
