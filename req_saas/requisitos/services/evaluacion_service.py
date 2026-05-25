@@ -2,24 +2,67 @@ from req_saas.requisitos.models import Evaluacion
 from req_saas.requisitos.models import Item
 from req_saas.requisitos.models import RequisitoAplicable
 
+# Estados válidos permitidos por el sistema
+ESTADOS_VALIDOS = [
+    "cumple",
+    "no_cumple",
+    "no_aplica",
+]
 
-# Guarda o actualiza la evaluación de un ítem para una empresa y requisito
-def guardar_evaluacion(id_empresa, id_requisito, id_item, estado, justificacion=""):
 
-    # Obtiene la relación Empresa - Requisito
-    # (es decir, el requisito aplicado a esa empresa)
-    req_aplicable = RequisitoAplicable.objects.get(
+# Guarda o actualiza la evaluación de un ítem
+# para una empresa y requisito específico
+def guardar_evaluacion(
+    id_empresa,
+    id_requisito,
+    id_item,
+    estado,
+    justificacion="",
+):
+
+    # ---------------------------------------------------
+    # Validar estado permitido
+    # ---------------------------------------------------
+    if estado not in ESTADOS_VALIDOS:
+        msg = "Estado de cumplimiento inválido"
+        raise ValueError(msg)
+
+    # Obtener relación Empresa - Requisito (RequisitoAplicable)
+
+    req_aplicable = RequisitoAplicable.objects.filter(
         id_empresa_id=id_empresa,
         id_requisito_id=id_requisito,
-    )
+    ).first()
 
-    # Obtiene el ítem específico a evaluar
-    item = Item.objects.get(id_item=id_item)
+    # Validar existencia de relación aplicable
+    if not req_aplicable:
+        msg = "El requisito no está asignado a la empresa"
+        raise ValueError(msg)
 
-    # Crea o actualiza la evaluación
-    # Si ya existe una evaluación para ese item y requisito aplicado, la actualiza
-    # Si no existe, la crea
-    evaluacion, created = Evaluacion.objects.update_or_create(
+    # ---------------------------------------------------
+    # Obtener ítem específico
+    # ---------------------------------------------------
+    item = Item.objects.filter(
+        id_item=id_item,
+    ).first()
+
+    # Validar existencia del item
+    if not item:
+        msg = "El item indicado no existe"
+        raise ValueError(msg)
+
+    # ---------------------------------------------------
+    # Validar que el item pertenezca al requisito
+    # aplicado correspondiente
+    # ---------------------------------------------------
+    if item.id_requisito != req_aplicable.id_requisito:
+        msg = "El item no pertenece al requisito indicado"
+        raise ValueError(msg)
+
+    # ---------------------------------------------------
+    # Crear o actualizar evaluación
+    # ---------------------------------------------------
+    evaluacion, _ = Evaluacion.objects.update_or_create(
         id_reqAplicable=req_aplicable,
         id_item=item,
         defaults={
@@ -28,45 +71,78 @@ def guardar_evaluacion(id_empresa, id_requisito, id_item, estado, justificacion=
         },
     )
 
-    # Retorna el objeto evaluación creado o actualizado
+    # ---------------------------------------------------
+    # Recalcular porcentaje automáticamente
+    # ---------------------------------------------------
+    calcular_porcentaje_cumplimiento(
+        req_aplicable.id_reqAplicable,
+    )
+
+    # ---------------------------------------------------
+    # Retornar evaluación
+    # ---------------------------------------------------
     return evaluacion
 
 
-# Calcula el porcentaje de cumplimiento de un requisito aplicado a una empresa
-def calcular_porcentaje_cumplimiento(id_req_aplicable):
+# Calcula el porcentaje de cumplimiento
+# de un requisito aplicado a una empresa
+def calcular_porcentaje_cumplimiento(
+    id_req_aplicable,
+):
 
-    # Obtiene el requisito aplicado (Empresa + Requisito)
-    req = RequisitoAplicable.objects.get(id_reqAplicable=id_req_aplicable)
+    # ---------------------------------------------------
+    # Obtener requisito aplicado
+    # ---------------------------------------------------
+    req = RequisitoAplicable.objects.filter(
+        id_reqAplicable=id_req_aplicable,
+    ).first()
 
-    # Cuenta TODOS los ítems del requisito (base total)
+    # Validar existencia
+    if not req:
+        msg = "El requisito aplicable no existe"
+        raise ValueError(msg)
+
+    # ---------------------------------------------------
+    # Total de items del requisito
+    # ---------------------------------------------------
     total_items = Item.objects.filter(
         id_requisito=req.id_requisito,
     ).count()
 
-    # Obtiene todas las evaluaciones realizadas para ese requisito aplicado
+    # ---------------------------------------------------
+    # Obtener evaluaciones realizadas
+    # ---------------------------------------------------
     evaluaciones = Evaluacion.objects.filter(
         id_reqAplicable=req,
     )
 
-    # Contador de ítems cumplidos
+    # ---------------------------------------------------
+    # Contador de cumplimiento
+    # ---------------------------------------------------
     cumplidos = 0
 
-    # Recorre las evaluaciones
-    for e in evaluaciones:
-        # Se considera cumplido si está en "cumple" o "no_aplica"
-        if e.estado_cumplimiento in ["cumple", "no_aplica"]:
+    for evaluacion in evaluaciones:
+        # Se considera cumplimiento:
+        # - cumple
+        # - no_aplica
+        if evaluacion.estado_cumplimiento in [
+            "cumple",
+            "no_aplica",
+        ]:
             cumplidos += 1
 
-    # Evita división por cero
-    if total_items == 0:
-        porcentaje = 0
-    else:
-        # Calcula porcentaje en base al total de ítems (no solo evaluados)
-        porcentaje = (cumplidos / total_items) * 100
+    # ---------------------------------------------------
+    # Calcular porcentaje
+    # ---------------------------------------------------
+    porcentaje = 0 if total_items == 0 else (cumplidos / total_items) * 100
 
-    # Guarda el resultado en la tabla RequisitoAplicable
+    # ---------------------------------------------------
+    # Guardar porcentaje actualizado
+    # ---------------------------------------------------
     req.porcentaje_cumplimiento = porcentaje
     req.save()
 
-    # Retorna el porcentaje calculado
+    # ---------------------------------------------------
+    # Retornar porcentaje
+    # ---------------------------------------------------
     return porcentaje
