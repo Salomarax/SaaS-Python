@@ -28,7 +28,7 @@ dependencies = [
   "pillow==12.2.0",
   "psycopg[c]==3.3.3",
   "python-slugify==8.0.4",
-  "redis==7.4.0",
+  "redis==8.0.0",
   "sentry-sdk==2.58.0",
   "whitenoise==6.12.0",
 ]
